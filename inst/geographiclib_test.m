@@ -3,7 +3,7 @@ function geographiclib_test
 %
 %   GEOGRAPHICLIB_TEST
 %
-%   runs a variety of tests and produces no output it they are successful.
+%   runs a variety of tests and produces no output if they are successful.
 
   n = 0;
   i = testrand; if i, n=n+1; fprintf('testrand fail: %d\n', i); end
@@ -41,6 +41,7 @@ function geographiclib_test
   i = GeodSolve96; if i, n=n+1; fprintf('GeodSolve96 fail: %d\n', i); end
   i = GeodSolve99; if i, n=n+1; fprintf('GeodSolve99 fail: %d\n', i); end
   i = GeodSolve100; if i, n=n+1; fprintf('GeodSolve100 fail: %d\n', i); end
+  i = GeodSolve102; if i, n=n+1; fprintf('GeodSolve102 fail: %d\n', i); end
   i = Planimeter0 ; if i, n=n+1; fprintf('Planimeter0  fail: %d\n', i); end
   i = Planimeter5 ; if i, n=n+1; fprintf('Planimeter5  fail: %d\n', i); end
   i = Planimeter6 ; if i, n=n+1; fprintf('Planimeter6  fail: %d\n', i); end
@@ -664,6 +665,17 @@ function n = GeodSolve100
   n = n + assertEquals(azi1,  22.368806, 1.0);
   n = n + assertEquals(azi2, 157.631194, 1.0);
   n = n + assertEquals(s12,   1074081.6, 1e3);
+end
+
+function n = GeodSolve102
+% Check failures found on 2026-10-20 by Gregory Constantine in
+% https://github.com/geographiclib/geographiclib/issues/57
+% This includes GeodSolve104
+  n = 0;
+  s12 = geoddistance(0.0, 0.0, 1e-17, 179.3964850945431);
+  n = n + assertEquals(s12, 19970325.37082763, 0.5e-8);
+  s12 = geoddistance(0.0, 0.0, 1e-17, 179.396486);
+  n = n + assertEquals(s12, 19970325.47162263, 0.5e-8);
 end
 
 function n = Planimeter0

@@ -69,9 +69,9 @@ function [s12, azi1, azi2, S12, m12, M12, M21, a12] = geoddistance ...
   tiny = sqrt(realmin);
   tol0 = eps;
   tol2 = sqrt(tol0);
-  tolb = tol0;
-  maxit1 = 20;
-  maxit2 = maxit1 + (-log2(eps) + 1) + 10;
+  tolb = tol0/32768;
+  maxit1 = 50;
+  maxit2 = maxit1 + (-log2(eps) + 1) + 15;
 
   a = ellipsoid(1);
   e2 = real(ellipsoid(2)^2);
@@ -350,10 +350,10 @@ function [sig12, salp1, calp1, salp2, calp2, dnm] = ...
   ep2 = e2 / (1 - e2);
   n = f / (2 - f);
   tol0 = eps;
-  tol1 = 200 * tol0;
+  tol1 = 100 * tol0;
   tol2 = sqrt(tol0);
   etol2 = 0.1 * tol2 / sqrt( max(0.001, abs(f)) * min(1, 1 - f/2) / 2 );
-  xthresh = 1000 * tol2;
+  xthresh = 10 * tol0;
 
   sig12 = -ones(N, 1); salp2 = nan(N, 1); calp2 = nan(N, 1);
   sbet12 = sbet2 .* cbet1 - cbet2 .* sbet1;
