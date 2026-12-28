@@ -155,7 +155,7 @@ function geoddoc
 %
 %     * The routines are accurate to round off for abs(e) < 0.2.  For
 %       example, for the WGS84 ellipsoid, the error in the distance
-%       returned by geoddistance is less then 15 nanometers.
+%       returned by geoddistance is less than 15 nanometers.
 %     * The routines work for prolate (as well as oblate) ellipsoids.
 %     * geoddistance converges for all inputs.
 %     * Differential and integral properties of the geodesics are computed.

@@ -44,8 +44,8 @@ function [lat2, lon2, azi2, S12, m12, M12, M21, a12_s12] = geodreckon ...
 %   azi1.  So the combination of these arrays should be made as small as
 %   possible.  For example, lat1, lon1, and azi1 could be specified as
 %   column vectors of length M, while s12 is a row vector of length N.  The
-%   result will be an M x N matrices however some portion of the compution
-%   will performed on the smaller, size M, problem involving lat1 and azi1.
+%   result will be an M x N matrix.  However some portion of the computation
+%   will be performed on the smaller, size M, problem involving lat1 and azi1.
 %   For N large, this speeds up the computation by about a factor of 2.
 %
 %   This is an implementation of the algorithm given in

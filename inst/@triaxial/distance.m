@@ -257,7 +257,7 @@ function [s12, v1, v2, m12, M12, M21, count] = distanceint2(t, r1, r2)
 %   V1, V2 are directions
 %   m12, M12, M21 is the reduced length and geodesic scale
 %   count is the number of iterations of Newton's method
-% This deals with the generic case with a specific constraints assumed
+% This deals with the generic case with specific constraints assumed
 % for r1 and r2, with
 %
 % -90 <= bet1 <= bet2 <= -bet1; 0 <= omg1 <= 90
