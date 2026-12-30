@@ -60,12 +60,12 @@ function geoddoc
 %       the equator; i.e., it is the area, measured counter-clockwise, of
 %       the quadrilateral with corners (lat1,lon1), (0,lon1), (0,lon2), and
 %       (lat2,lon2).  It is given in meters^2.
-%     * m12, the reduced length of the geodesic is defined such that if the
-%       initial azimuth is perturbed by dazi1 (radians) then the second
-%       point is displaced by m12 dazi1 in the direction perpendicular to
-%       the geodesic.  m12 is given in meters.  On a curved surface the
-%       reduced length obeys a symmetry relation, m12 + m21 = 0.  On a flat
-%       surface, we have m12 = s12.
+%     * m12 is the reduced length of the geodesic.  If the initial
+%       azimuth is perturbed by dazi1 (radians) then the second point is
+%       displaced by m12 dazi1 in the direction perpendicular to the
+%       geodesic.  m12 is given in meters.  On a curved surface the
+%       reduced length obeys a symmetry relation, m12 + m21 = 0.  On a
+%       flat surface, we have m12 = s12.
 %     * M12 and M21 are geodesic scales.  If two geodesics are parallel at
 %       point 1 and separated by a small distance dt, then they are
 %       separated by a distance M12 dt at point 2.  M21 is defined
